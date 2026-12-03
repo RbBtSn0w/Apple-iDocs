@@ -123,6 +123,18 @@ if [[ ! -x "$IDOCS_LOCAL_BINARY_DEFAULT" ]]; then
   exit 1
 fi
 
+echo "[E2E] Source checkout: forward subcommand and options"
+run_cmd_capture "$IDOCS_LOCAL_BINARY_DEFAULT" resolve --help
+assert_exit_zero "$RUN_CODE" "native resolve --help"
+assert_contains "$RUN_STDOUT" "USAGE: idocs resolve" "native resolve help"
+native_resolve_help="$RUN_STDOUT"
+run_cmd_capture ./scripts/tuist-silent.sh run idocs resolve --help
+assert_exit_zero "$RUN_CODE" "source checkout resolve --help without separator"
+assert_equals "$RUN_STDOUT" "$native_resolve_help" "source checkout resolve help without separator"
+run_cmd_capture ./scripts/tuist-silent.sh run idocs -- resolve --help
+assert_exit_zero "$RUN_CODE" "source checkout resolve --help with separator"
+assert_equals "$RUN_STDOUT" "$native_resolve_help" "source checkout resolve help with separator"
+
 echo "[E2E] Path A: npm link flow"
 TMP_PREFIX="$(new_tmp_dir)/npm-prefix"
 mkdir -p "$TMP_PREFIX"
