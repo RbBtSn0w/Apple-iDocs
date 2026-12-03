@@ -106,7 +106,7 @@ usage() {
   cat <<'EOF'
 Usage:
   ./scripts/tuist-silent.sh build [scheme]
-  ./scripts/tuist-silent.sh run [scheme] [args...]
+  ./scripts/tuist-silent.sh run [scheme] [--] [args...]
   ./scripts/tuist-silent.sh test [test-target]
   ./scripts/tuist-silent.sh test-all
 
@@ -235,6 +235,9 @@ case "$cmd" in
     shift || true
     scheme="${1:-idocs}"
     shift || true
+    if [[ "${1:-}" == "--" ]]; then
+      shift
+    fi
     IFS=':' read -r target_scheme binary_name <<<"$(resolve_target "$scheme")"
     build_quiet "$target_scheme" >/dev/null
     bin="$(latest_binary "$binary_name")"

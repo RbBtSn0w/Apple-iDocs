@@ -53,10 +53,14 @@ If install fails, treat it as a packaging problem and inspect the npm output.
 Prerequisites:
 - macOS 13.0+
 - Xcode 15.0+
-- [Tuist](https://tuist.io): `curl -Ls https://install.tuist.io | bash`
+- [Tuist](https://tuist.io) at the version in `.tuist-version`
 
 Setup and build:
-1. Clone the repository.
+1. Clone the repository and select its pinned Tuist version:
+   ```bash
+   tuist_bin_dir="$(./scripts/install-tuist.sh)"
+   export PATH="$tuist_bin_dir:$PATH"
+   ```
 2. Resolve dependencies:
    ```bash
    tuist install
@@ -164,7 +168,7 @@ Notes:
 - Empty search output includes structured diagnostics when fallback stages miss or fail.
 - JSON search output includes `search_diagnostics` with stage `reason` and `hint` fields.
 - Fetch output includes a source header like `[source: local|apple|sosumi|cache]`.
-- For source-checkout workflows, replace `idocs` with `./scripts/tuist-silent.sh run idocs --`.
+- From a source checkout, run the same commands with `./scripts/tuist-silent.sh run idocs`. An optional `--` after the scheme separates the CLI arguments, as in `./scripts/tuist-silent.sh run idocs -- resolve --framework SwiftUI --symbol NavigationSplitView --json`.
 - Agent and benchmark workflows can override cache or usage-log locations with `IDOCS_CACHE_PATH` and `IDOCS_USAGE_LOG_PATH`.
 
 ## Testing
