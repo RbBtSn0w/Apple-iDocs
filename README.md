@@ -58,8 +58,8 @@ Prerequisites:
 Setup and build:
 1. Clone the repository and select its pinned Tuist version:
    ```bash
-   ./scripts/install-tuist.sh
-   export PATH="$PWD/.tools/tuist/bin:$PATH"
+   tuist_bin_dir="$(./scripts/install-tuist.sh)"
+   export PATH="$tuist_bin_dir:$PATH"
    ```
 2. Resolve dependencies:
    ```bash
