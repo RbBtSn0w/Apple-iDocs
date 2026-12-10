@@ -16,7 +16,7 @@ test("workflow has required triggers, permissions, stages, and remote-only envir
   assert.match(workflow, /sample_size:/);
   assert.match(workflow, /package_spec:/);
   assert.match(workflow, /mock_failure:/);
-  assert.match(workflow, /runs-on:\s*macos-15/);
+  assert.match(workflow, /runs-on:\s*macos-26\b/);
   assert.match(workflow, /contents:\s*read/);
   assert.match(workflow, /issues:\s*write/);
   assert.match(workflow, /Setup Tuist/);
