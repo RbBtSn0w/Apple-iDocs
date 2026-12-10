@@ -12,22 +12,29 @@ ARCHIVE_PATH="$INSTALL_ROOT/tuist-$VERSION.zip"
 
 mkdir -p "$VERSION_DIR" "$BIN_DIR"
 
-installed_version() {
-  if [[ -x "$VERSION_DIR/tuist" ]]; then
-    "$VERSION_DIR/tuist" version 2>/dev/null | tr -d '[:space:]' || true
+verify_version() {
+  local output status
+  output="$("$VERSION_DIR/tuist" version)" || {
+    status=$?
+    if [[ -n "$output" ]]; then
+      printf '%s\n' "$output" >&2
+    fi
+    printf 'Error: Tuist %s version check failed (exit %s)\n' "$VERSION" "$status" >&2
+    return "$status"
+  }
+  if [[ "$(printf '%s' "$output" | tr -d '[:space:]')" == "$VERSION" ]]; then
+    return 0
   fi
+  printf 'Error: expected Tuist %s, got %s\n' "$VERSION" "$output" >&2
+  return 1
 }
 
-if [[ ! -x "$VERSION_DIR/tuist" || "$(installed_version)" != "$VERSION" ]]; then
+if [[ ! -x "$VERSION_DIR/tuist" ]] || ! verify_version; then
   curl -fsSL "https://github.com/tuist/tuist/releases/download/${VERSION}/tuist.zip" -o "$ARCHIVE_PATH"
-  rm -rf "$VERSION_DIR"/*
+  rm -rf "${VERSION_DIR:?}"/*
   unzip -q "$ARCHIVE_PATH" -d "$VERSION_DIR"
   chmod +x "$VERSION_DIR/tuist"
-fi
-
-if [[ "$(installed_version)" != "$VERSION" ]]; then
-  echo "Error: installed Tuist version does not match $VERSION" >&2
-  exit 1
+  verify_version
 fi
 
 ln -sf "../$VERSION/tuist" "$BIN_DIR/tuist"
