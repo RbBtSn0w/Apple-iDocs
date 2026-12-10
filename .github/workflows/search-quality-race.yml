@@ -98,6 +98,7 @@ jobs:
             ${{ env.SEARCH_QUALITY_OUTPUT_DIR }}/corrival-versions.json
 
       - name: Create or update search quality issue
+        if: github.event_name != 'workflow_dispatch'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
